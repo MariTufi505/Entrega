@@ -29,18 +29,22 @@ package com.techlab.articulo.utils;
 public final class Secuencias {
 
     // TODO:
+
+    private static int contadorCategoria = 0;
+    private static int contadorArticulo = 0;
+
     // Crear atributos static para llevar la secuencia.
 
     private Secuencias() {
     }
 
     // I mplementar generarCodigoArticulo()
-    public static void generarcodigo(){
-
+    public static int generarCodigoArticulo(){
+        return contadorArticulo++;
     }
 
     // Implementar generarCodigoCategoria()
-    public static void generarCodigoCategoria(){
-
+    public static int generarCodigoCategoria(){
+        return contadorCategoria++;
     }
 }

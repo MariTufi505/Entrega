@@ -111,9 +111,9 @@ do{
     // Implementar todos los métodos del CRUD de artículos.
     public void ingresarArticulo(){
         Scanner scanner = new Scanner (System.in);
-
-        System.out.println("Ingresa el nombre del articulo");
-        String nombre = scanner.nextLine();
+        String ArticleName = scanner.nextLine();
+        
+        
         System.out.println("Ingresa el precio del articulo");
         double precio = scanner.nextDouble();
 

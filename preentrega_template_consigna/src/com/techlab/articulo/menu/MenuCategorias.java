@@ -1,5 +1,14 @@
 package com.techlab.articulo.menu;
 
+import java.util.Scanner;
+
+import com.techlab.articulo.utils.Validaciones;
+import com.techlab.articulo.model.Categoria;
+import com.techlab.articulo.utils.Secuencias;
+import com.techlab.articulo.model.Categoria;
+import com.techlab.articulo.model.Articulo;
+import com.techlab.articulo.repository.Repositorio;
+
 /**
  * CONSIGNA DE ESTA CLASE
  * ------------------------------------------------------------
@@ -44,9 +53,14 @@ package com.techlab.articulo.menu;
  */
 public class MenuCategorias extends Menu {
 
-    public MenuCategorias(java.util.Scanner scanner) {
+    public MenuCategorias(java.util.Scanner scanner, Repositorio<Categoria> repoCategoria, Repositorio<Articulo> repoArticulo) {
         super(scanner);
+        this.repoCategoria = repoCategoria;
+        this.repoArticulo = repoArticulo;
     }
+    private Repositorio<Categoria> repoCategoria;
+    private Repositorio<Articulo> repoArticulo;
+    
 
     @Override
     public void mostrarMenu() {
@@ -61,10 +75,68 @@ public class MenuCategorias extends Menu {
 
     @Override
     public void ejecutar() {
-        // TODO:
-        // Implementar el loop del menú y llamar a los métodos correspondientes.
+       int opcion = scanner.nextInt();
+       while (opcion != 0) {
+              switch (opcion) {
+                case 1:
+                     ingresarCategoria();
+                     break;
+                case 2:
+                     listarCategorias();
+                     break;
+                case 3:
+                     consultarCategoria();
+                     break;
+                case 4:
+                     modificarCategoria();
+                     break;
+                case 5:
+                     eliminarCategoria();
+                     break;
+              }
+                mostrarMenu();
+       }
+       scanner.close();
     }
 
-    // TODO:
-    // Implementar todos los métodos del CRUD de categorías.
+    public void ingresarCategoria(){
+        System.out.print("Nombre: ");
+        String nombre = scanner.nextLine().trim();
+
+        System.out.print("Descripción: ");
+        String descripcion = scanner.nextLine().trim();
+
+    try {
+        Validaciones.validarTextoNoVacio(nombre);
+        Validaciones.validarTextoNoVacio(descripcion);
+    } catch (IllegalArgumentException e) {
+        System.out.println("Error: " + e.getMessage());
+        return;
+    }
+    
+    int codigoCategoria = Secuencias.generarCodigoCategoria();
+    Categoria categoria1 = new Categoria(codigoCategoria, nombre, descripcion);
+    repoCategoria.agregar(categoria1);
+    System.out.println("Categoría guardada: " + categoria1);
+
+
+
+    }
+
+    public void listarCategorias(){
+        System.out.println("Categorías:");
+        for (Categoria categoria : repoCategoria.listar()) {
+            System.out.println(categoria);
+        }
+    }
+
+    public void consultarCategoria(){
+        
+    }
+
+    public void modificarCategoria(){}
+
+    public void eliminarCategoria(){};
+
+    
 }
